@@ -78,19 +78,19 @@ dotnet run
 
 ```
 Aegis/
-├── Program.cs                  # конфигурация: Identity, JWT+Cookie, CSRF, CSP, SignalR, Swagger
-├── appsettings.json            # строка подключения, JWT-ключ
-├── requests.http               # примеры запросов к API
-├── Models/                     # Agent, Anomaly, AnomalyLog, Expedition, ExpeditionMember, FieldReport, enum'ы
-├── Data/                       # AppDbContext (Fluent API, индексы), DbSeeder
-├── Dtos/                       # AnomalyDto, CreateAnomalyDto, UpdateAnomalyDto, LoginRequest...
-├── Services/                   # AnomalyService (IHubContext), JwtTokenService, PresenceTracker
-├── Hubs/                       # SituationRoomHub
-├── Authorization/              # CanAbortExpeditionHandler
-├── Controllers/Api/            # /api/auth/login, /api/v1|v2/anomalies
-├── Controllers/Ajax/           # fetch-эндпоинты интерфейса
-├── Pages/                      # Razor Pages + _Layout
-└── wwwroot/                    # css, js (site, realtime, expedition, reports), signalr.min.js
+├── Program.cs                  # Главный файл конфигурации приложения (настройка Identity, JWT и Cookie, защита от CSRF, политики CSP, SignalR и Swagger)
+├── appsettings.json            # Файл настроек (строка подключения к базе данных, секретный ключ JWT)
+├── requests.http               # Файл с примерами HTTP-запросов для ручного тестирования API
+├── Models/                     # Классы моделей данных (агенты, аномалии, журналы аномалий, экспедиции, участники экспедиций, полевые отчёты и перечисления/enum)
+├── Data/                       # Слой доступа к данным (AppDbContext с настройкой Fluent API и индексами, DbSeeder для начального заполнения БД тестовыми данными)
+├── Dtos/                       # Объекты передачи данных (DTO) для обмена информацией с клиентом (например, AnomalyDto, запросы на создание/обновление, вход в систему)
+├── Services/                   # Бизнес-логика и сервисы (AnomalyService с интеграцией SignalR, JwtTokenService для генерации токенов, PresenceTracker для отслеживания присутствия)
+├── Hubs/                       # SignalR-хабы для обмена данными в реальном времени (например, SituationRoomHub для ситуационного центра и чата)
+├── Authorization/              # Кастомные обработчики политик авторизации (например, CanAbortExpeditionHandler для проверки права на прерывание экспедиции)
+├── Controllers/Api/            # Контроллеры для REST API (аутентификация, управление аномалиями версий v1 и v2)
+├── Controllers/Ajax/           # Контроллеры для обработки AJAX-запросов от пользовательского интерфейса (сканирование, карта, журналы)
+├── Pages/                      # Razor Pages (страницы пользовательского интерфейса) и общий макет (_Layout)
+└── wwwroot/                    # Статические файлы (таблицы стилей CSS, клиентские JavaScript-скрипты для сайта, реального времени, экспедиций и отчётов, библиотека signalr.min.js)
 ```
 
 
